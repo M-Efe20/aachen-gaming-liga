@@ -119,7 +119,8 @@
               "champ": "Ahri",
               "dmg": 24100,
               "cs": 212,
-              "vision": 31
+              "vision": 31,
+              "min": 28.5
             },
             {
               "spieler": "Jonas",
@@ -129,7 +130,8 @@
               "champ": "Vi",
               "dmg": 15800,
               "cs": 168,
-              "vision": 44
+              "vision": 44,
+              "min": 28.5
             },
             {
               "spieler": "Lea",
@@ -139,7 +141,8 @@
               "champ": "Jinx",
               "dmg": 13200,
               "cs": 231,
-              "vision": 18
+              "vision": 18,
+              "min": 28.5
             },
             {
               "spieler": "Murat",
@@ -149,7 +152,8 @@
               "champ": "Thresh",
               "dmg": 6400,
               "cs": 34,
-              "vision": 71
+              "vision": 71,
+              "min": 28.5
             }
           ]
         },
@@ -174,7 +178,8 @@
               "champ": "Garen",
               "dmg": 14900,
               "cs": 187,
-              "vision": 15
+              "vision": 15,
+              "min": 33.2
             },
             {
               "spieler": "Sara",
@@ -184,7 +189,8 @@
               "champ": "Lux",
               "dmg": 19800,
               "cs": 201,
-              "vision": 22
+              "vision": 22,
+              "min": 33.2
             },
             {
               "spieler": "Can",
@@ -194,7 +200,8 @@
               "champ": "Lee Sin",
               "dmg": 21300,
               "cs": 176,
-              "vision": 52
+              "vision": 52,
+              "min": 33.2
             },
             {
               "spieler": "Tim",
@@ -204,7 +211,8 @@
               "champ": "Caitlyn",
               "dmg": 18800,
               "cs": 243,
-              "vision": 20
+              "vision": 20,
+              "min": 33.2
             }
           ]
         },

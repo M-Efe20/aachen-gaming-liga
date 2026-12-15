@@ -122,7 +122,7 @@ function playerStats(L) {
     if (!m.ergebnis) continue;
     for (const s of m.stats || []) {
       const p = st[s.spieler] ||= {name:s.spieler, team:teamOf[s.spieler], sp:0, k:0, d:0, a:0, mvp:0, champs:{}, x:{}};
-      p.sp++; for (const f of ['dmg','cs','vision','gold','acs','hs','fb']) if (s[f] != null) { const x = p.x[f] ||= {s:0,n:0}; x.s += +s[f]||0; x.n++; } p.k += +s.k||0; p.d += +s.d||0; p.a += +s.a||0;
+      p.sp++; for (const f of ['dmg','cs','vision','gold','acs','hs','fb']) if (s[f] != null) { const x = p.x[f] ||= {s:0,n:0}; x.s += +s[f]||0; x.n++; } if (s.cs != null && +s.min > 0) { const x = p.x.cspm ||= {cs:0,min:0}; x.cs += +s.cs; x.min += +s.min; } p.k += +s.k||0; p.d += +s.d||0; p.a += +s.a||0;
       if (s.champ) p.champs[s.champ] = (p.champs[s.champ]||0) + 1;
     }
     if (m.mvp) { const p = st[m.mvp] ||= {name:m.mvp, team:teamOf[m.mvp], sp:0, k:0, d:0, a:0, mvp:0, champs:{}, x:{}}; p.mvp++; }
@@ -145,6 +145,10 @@ function badges(L) {
   } else {
     const dmg = top(ps.filter(p => p.x.dmg?.n), p => p.x.dmg.s);
     out.push({titel:'Schadenskönig', wer: dmg.map(p => p.name + ' (' + p.x.dmg.s.toLocaleString('de-DE') + ')'), info:'Am meisten Schaden an Champions in der Saison.'});
+  }
+  if (L.id !== 'val') {
+    const f = top(ps.filter(p => p.x.cspm), p => Math.round(p.x.cspm.cs / p.x.cspm.min * 10) / 10);
+    out.push({titel:'Farm-König', wer: f.map(p => p.name + ' (' + (p.x.cspm.cs / p.x.cspm.min).toLocaleString('de-DE', {maximumFractionDigits:1}) + ' CS/Min)'), info:'Beste CS pro Minute der Saison.'});
   }
   const k = top(ps, p => p.k);
   out.push({titel:'Killmaschine', wer: k.map(p => p.name + ' (' + p.k + ')'), info:'Die meisten Kills der Saison.'});
@@ -197,20 +201,21 @@ function render() {
     const kills = ps.reduce((s,p)=>s+p.k,0), topMvp = [...ps].sort((a,b)=>b.mvp-a.mvp)[0], topK = [...ps].sort((a,b)=>b.k-a.k)[0];
     const maxK = Math.max(1, ...ps.map(p=>p.k));
     const EX = (game==='val' ? [['acs','ACS'],['hs','HS %'],['fb','First Bloods']] : [['dmg','Schaden'],['cs','CS'],['vision','Vision']]).filter(e => ps.some(p => p.x[e[0]]?.n));
+    const hasCspm = game!=='val' && ps.some(p => p.x.cspm);
     html = `<h2 style="font-size:32px;margin-bottom:16px">Statistiken</h2>
       <div class="kpis">
         <div class="card kpi"><b>${games}</b><span>gespielte Partien</span></div>
         <div class="card kpi"><b>${kills}</b><span>Kills insgesamt</span></div>
         <div class="card kpi"><b>${esc(topMvp?.mvp ? topMvp.name : '–')}</b><span>meiste MVPs${topMvp?.mvp?' ('+topMvp.mvp+')':''}</span></div>
-        <div class="card kpi"><b>${esc(topK ? topK.name : '–')}</b><span>meiste Kills${topK?' ('+topK.k+')':''}</span></div>
+        <div class="card kpi"><b>${esc(topK ? topK.name : '–')}</b><span>meiste Kills${topK?' ('+topK.k+')':''}</span></div>${hasCspm ? (() => { const b = ps.filter(p=>p.x.cspm).sort((x,y)=>y.x.cspm.cs/y.x.cspm.min - x.x.cspm.cs/x.x.cspm.min)[0]; return `<div class="card kpi"><b>${esc(b.name)}</b><span>beste CS pro Minute (${(b.x.cspm.cs/b.x.cspm.min).toLocaleString('de-DE',{maximumFractionDigits:1})})</span></div>`; })() : ''}
       </div>
       <h2 style="font-size:24px;margin-bottom:12px">Abzeichen</h2>${badgesHTML(L)}
       <div class="card"><h2>Spieler in der Liga</h2><div class="scroll"><table>
-        <thead><tr><th>#</th><th>Spieler</th><th>Sp</th><th>K / D / A</th><th>KDA</th>${EX.map(e=>`<th class="hide-s">Ø ${e[1]}</th>`).join('')}<th class="hide-s">MVP</th><th class="hide-s">Kills</th></tr></thead><tbody>
+        <thead><tr><th>#</th><th>Spieler</th><th>Sp</th><th>K / D / A</th><th>KDA</th>${hasCspm?'<th>CS/Min</th>':''}${EX.map(e=>`<th class="hide-s">Ø ${e[1]}</th>`).join('')}<th class="hide-s">MVP</th><th class="hide-s">Kills</th></tr></thead><tbody>
         ${ps.map((p,i)=>`<tr><td>${i+1}</td><td><div class="team">${badge(p.team)}<span>${esc(p.name)}<br><span class="rank">${esc(Object.entries(p.champs).sort((a,b)=>b[1]-a[1]).slice(0,2).map(c=>c[0]).join(', '))}</span></span></div></td>
-          <td>${p.sp}</td><td>${p.k} / ${p.d} / ${p.a}</td><td class="pts">${p.kda.toFixed(2)}</td>${EX.map(e=>`<td class="hide-s">${p.x[e[0]]?.n ? Math.round(p.x[e[0]].s/p.x[e[0]].n).toLocaleString('de-DE') : '–'}</td>`).join('')}<td class="hide-s">${p.mvp}</td>
+          <td>${p.sp}</td><td>${p.k} / ${p.d} / ${p.a}</td><td class="pts">${p.kda.toFixed(2)}</td>${hasCspm?`<td class="pts">${p.x.cspm?(p.x.cspm.cs/p.x.cspm.min).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1}):'–'}</td>`:''}${EX.map(e=>`<td class="hide-s">${p.x[e[0]]?.n ? Math.round(p.x[e[0]].s/p.x[e[0]].n).toLocaleString('de-DE') : '–'}</td>`).join('')}<td class="hide-s">${p.mvp}</td>
           <td class="hide-s" style="width:22%"><div class="bar"><i style="width:${p.k/maxK*100}%"></i></div></td></tr>`).join('') || '<tr><td></td><td colspan="9">Noch keine Spielerstatistiken eingetragen.</td></tr>'}
-        </tbody></table></div><p class="note">KDA = (Kills + Assists) / Tode, aus den eingetragenen Liga-Spielen.</p></div>
+        </tbody></table></div><p class="note">KDA = (Kills + Assists) / Tode. CS/Min = Vasallen und Monster pro Spielminute. Alles aus den Liga-Spielen.</p></div>
       ${game==='lol' ? riotHTML(L) : ''}`;
   } else {
     html = `<h2 style="font-size:32px;margin-bottom:16px">Teams</h2><div class="grid2">${L.teams.map(t => `<div class="card"><div class="team" style="margin-bottom:10px">${badge(t)}<h3 style="font-size:22px">${esc(t.name)}</h3></div>

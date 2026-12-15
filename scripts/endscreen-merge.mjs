@@ -35,7 +35,7 @@ for (const f of files) {
 
   const alle = e.teams.flatMap((t, i) => t.spieler.map(s => ({ ...s, sieg: t.sieg, team: i === 0 ? A : B })));
   const stats = alle.filter(s => wer[norm(s.riotId)]).map(s => ({
-    spieler: wer[norm(s.riotId)].p.name, k: s.k, d: s.d, a: s.a, champ: s.champ, dmg: s.dmg, cs: s.cs, vision: s.vision, gold: s.gold, spiel: e.gameId
+    spieler: wer[norm(s.riotId)].p.name, k: s.k, d: s.d, a: s.a, champ: s.champ, dmg: s.dmg, cs: s.cs, vision: s.vision, gold: s.gold, min: e.dauer ? Math.round(e.dauer / 6) / 10 : undefined, spiel: e.gameId
   }));
   spiel.stats = [...(spiel.stats || []).filter(s => s.spiel !== e.gameId), ...stats];
   // MVP automatisch: beste Wertung im Siegerteam (KDA, Kill-Beteiligung, Schaden)

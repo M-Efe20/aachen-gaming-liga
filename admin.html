@@ -136,7 +136,7 @@ function fillMatch() {
 function fields(l) {
   return l.id === 'val'
     ? [['k','Kills',1],['d','Tode',1],['a','Assists',1],['champ','Agent',0],['acs','ACS',1],['hs','HS %',1],['fb','First Bloods',1]]
-    : [['k','Kills',1],['d','Tode',1],['a','Assists',1],['champ','Champion',0],['dmg','Schaden',1],['cs','CS',1],['vision','Vision',1],['gold','Gold',1]];
+    : [['k','Kills',1],['d','Tode',1],['a','Assists',1],['champ','Champion',0],['dmg','Schaden',1],['cs','CS',1],['min','Spieldauer (Min)',1],['vision','Vision',1],['gold','Gold',1]];
 }
 $('#liga').onchange = fillMatches; $('#match').onchange = fillMatch;
 
