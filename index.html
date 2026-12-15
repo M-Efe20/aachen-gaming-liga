@@ -179,7 +179,7 @@ function tableHTML(L) {
 function render() {
   const L = liga.ligen.find(l => l.id === game) || liga.ligen[0]; game = L.id;
   document.documentElement.style.setProperty('--acc', game === 'val' ? 'var(--val)' : 'var(--lol)'); document.documentElement.classList.toggle('val', game === 'val');
-  $('#games').innerHTML = liga.ligen.map(l => `<button type="button" data-g="${esc(l.id)}" aria-pressed="${l.id===game}">${esc(l.spiel)}</button>`).join('');
+  $('#games').hidden = liga.ligen.length < 2; $('#games').innerHTML = liga.ligen.map(l => `<button type="button" data-g="${esc(l.id)}" aria-pressed="${l.id===game}">${esc(l.spiel)}</button>`).join('');
   const view = (location.hash.slice(1) || 'tabelle');
   document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', false) || (a.getAttribute('href') === '#'+view && a.setAttribute('aria-current','page')));
   const open = L.spiele.filter(m => !m.ergebnis).sort((a,b) => String(a.datum).localeCompare(String(b.datum)));
@@ -239,7 +239,7 @@ addEventListener('hashchange', () => liga && render());
 Promise.all([
   fetch('data/liga.json', {cache:'no-store'}).then(r => r.json()),
   fetch('data/riot.json', {cache:'no-store'}).then(r => r.ok ? r.json() : {spieler:{}}).catch(() => ({spieler:{}}))
-]).then(([l, r]) => { liga = l; riot = r || {spieler:{}}; $('#title').textContent = liga.name || 'Liga'; render(); })
+]).then(([l, r]) => { liga = l; liga.ligen = liga.ligen.filter(x => x.aktiv !== false); riot = r || {spieler:{}}; $('#title').textContent = liga.name || 'Liga'; render(); })
   .catch(() => { $('#main').innerHTML = '<p>Die Liga-Daten konnten nicht geladen werden.</p>'; });
 }
 </script>

@@ -76,7 +76,7 @@ small{color:var(--mute)}
 
 <section>
   <h2>Alles bearbeiten (Teams, Spieler, Riot-IDs)</h2>
-  <p><small>Riot-ID im Format Name#TAG eintragen, dann holt der automatische Abgleich Rang und Form. „beispieldaten“ auf false setzen, sobald echte Teams drin sind.</small></p>
+  <p><small>Valorant ist ausgeblendet; zum Einschalten bei der Valorant-Liga "aktiv": true setzen. Riot-ID im Format Name#TAG eintragen, dann holt der automatische Abgleich Rang und Form. „beispieldaten“ auf false setzen, sobald echte Teams drin sind.</small></p>
   <textarea id="raw" spellcheck="false"></textarea>
   <div class="btns"><button id="applyraw">JSON übernehmen</button></div>
 </section>
@@ -112,7 +112,7 @@ async function load() {
 
 function fill() {
   const cur = $('#liga').value;
-  $('#liga').innerHTML = liga.ligen.map(l => `<option value="${esc(l.id)}">${esc(l.spiel)}</option>`).join('');
+  $('#liga').innerHTML = liga.ligen.filter(l => l.aktiv !== false).map(l => `<option value="${esc(l.id)}">${esc(l.spiel)}</option>`).join('');
   if (cur) $('#liga').value = cur;
   fillMatches(); $('#raw').value = JSON.stringify(liga, null, 2);
 }

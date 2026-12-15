@@ -244,7 +244,8 @@
           "bo": 1,
           "ergebnis": null
         }
-      ]
+      ],
+      "aktiv": true
     },
     {
       "id": "val",
@@ -380,7 +381,8 @@
           "bo": 1,
           "ergebnis": null
         }
-      ]
+      ],
+      "aktiv": false
     }
   ],
   "neatqueue": {
