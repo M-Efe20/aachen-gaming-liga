@@ -1,0 +1,392 @@
+{
+  "name": "Aachen Gaming Liga",
+  "saison": "Winter 2026/27",
+  "beispieldaten": true,
+  "punkte": {
+    "sieg": 3,
+    "unentschieden": 1,
+    "niederlage": 0
+  },
+  "riot": {
+    "platform": "euw1",
+    "regional": "europe"
+  },
+  "ligen": [
+    {
+      "id": "lol",
+      "spiel": "League of Legends",
+      "teams": [
+        {
+          "id": "dom",
+          "name": "Dom Drakes",
+          "kuerzel": "DOM",
+          "farbe": "#c8102e",
+          "spieler": [
+            {
+              "name": "Efe",
+              "riotId": "",
+              "rolle": "Mid",
+              "discordId": ""
+            },
+            {
+              "name": "Jonas",
+              "riotId": "",
+              "rolle": "Jungle",
+              "discordId": ""
+            }
+          ]
+        },
+        {
+          "id": "printen",
+          "name": "Printen Pentakill",
+          "kuerzel": "PPK",
+          "farbe": "#b5651d",
+          "spieler": [
+            {
+              "name": "Lea",
+              "riotId": "",
+              "rolle": "ADC",
+              "discordId": ""
+            },
+            {
+              "name": "Murat",
+              "riotId": "",
+              "rolle": "Support",
+              "discordId": ""
+            }
+          ]
+        },
+        {
+          "id": "tivoli",
+          "name": "Tivoli Titans",
+          "kuerzel": "TIV",
+          "farbe": "#e0b400",
+          "spieler": [
+            {
+              "name": "Ben",
+              "riotId": "",
+              "rolle": "Top",
+              "discordId": ""
+            },
+            {
+              "name": "Sara",
+              "riotId": "",
+              "rolle": "Mid",
+              "discordId": ""
+            }
+          ]
+        },
+        {
+          "id": "ponttor",
+          "name": "Ponttor Phantoms",
+          "kuerzel": "PTP",
+          "farbe": "#2a6fdb",
+          "spieler": [
+            {
+              "name": "Can",
+              "riotId": "",
+              "rolle": "Jungle",
+              "discordId": ""
+            },
+            {
+              "name": "Tim",
+              "riotId": "",
+              "rolle": "ADC",
+              "discordId": ""
+            }
+          ]
+        }
+      ],
+      "spiele": [
+        {
+          "id": "lol-1",
+          "spieltag": 1,
+          "datum": "2026-12-11T20:00",
+          "heim": "dom",
+          "gast": "printen",
+          "bo": 1,
+          "ergebnis": {
+            "heim": 1,
+            "gast": 0
+          },
+          "mvp": "Efe",
+          "stats": [
+            {
+              "spieler": "Efe",
+              "k": 9,
+              "d": 2,
+              "a": 6,
+              "champ": "Ahri",
+              "dmg": 24100,
+              "cs": 212,
+              "vision": 31
+            },
+            {
+              "spieler": "Jonas",
+              "k": 4,
+              "d": 3,
+              "a": 11,
+              "champ": "Vi",
+              "dmg": 15800,
+              "cs": 168,
+              "vision": 44
+            },
+            {
+              "spieler": "Lea",
+              "k": 3,
+              "d": 5,
+              "a": 2,
+              "champ": "Jinx",
+              "dmg": 13200,
+              "cs": 231,
+              "vision": 18
+            },
+            {
+              "spieler": "Murat",
+              "k": 0,
+              "d": 6,
+              "a": 7,
+              "champ": "Thresh",
+              "dmg": 6400,
+              "cs": 34,
+              "vision": 71
+            }
+          ]
+        },
+        {
+          "id": "lol-2",
+          "spieltag": 1,
+          "datum": "2026-12-11T21:00",
+          "heim": "tivoli",
+          "gast": "ponttor",
+          "bo": 1,
+          "ergebnis": {
+            "heim": 0,
+            "gast": 1
+          },
+          "mvp": "Can",
+          "stats": [
+            {
+              "spieler": "Ben",
+              "k": 2,
+              "d": 4,
+              "a": 3,
+              "champ": "Garen",
+              "dmg": 14900,
+              "cs": 187,
+              "vision": 15
+            },
+            {
+              "spieler": "Sara",
+              "k": 5,
+              "d": 5,
+              "a": 4,
+              "champ": "Lux",
+              "dmg": 19800,
+              "cs": 201,
+              "vision": 22
+            },
+            {
+              "spieler": "Can",
+              "k": 8,
+              "d": 1,
+              "a": 9,
+              "champ": "Lee Sin",
+              "dmg": 21300,
+              "cs": 176,
+              "vision": 52
+            },
+            {
+              "spieler": "Tim",
+              "k": 6,
+              "d": 3,
+              "a": 5,
+              "champ": "Caitlyn",
+              "dmg": 18800,
+              "cs": 243,
+              "vision": 20
+            }
+          ]
+        },
+        {
+          "id": "lol-3",
+          "spieltag": 2,
+          "datum": "2026-12-18T20:00",
+          "heim": "dom",
+          "gast": "tivoli",
+          "bo": 1,
+          "ergebnis": null
+        },
+        {
+          "id": "lol-4",
+          "spieltag": 2,
+          "datum": "2026-12-18T21:00",
+          "heim": "printen",
+          "gast": "ponttor",
+          "bo": 1,
+          "ergebnis": null
+        },
+        {
+          "id": "lol-5",
+          "spieltag": 3,
+          "datum": "2027-01-08T20:00",
+          "heim": "dom",
+          "gast": "ponttor",
+          "bo": 1,
+          "ergebnis": null
+        },
+        {
+          "id": "lol-6",
+          "spieltag": 3,
+          "datum": "2027-01-08T21:00",
+          "heim": "printen",
+          "gast": "tivoli",
+          "bo": 1,
+          "ergebnis": null
+        }
+      ]
+    },
+    {
+      "id": "val",
+      "spiel": "Valorant",
+      "teams": [
+        {
+          "id": "kaiser",
+          "name": "Kaiser Karls",
+          "kuerzel": "KKA",
+          "farbe": "#7a3cc4",
+          "spieler": [
+            {
+              "name": "Efe",
+              "riotId": "",
+              "discordId": ""
+            },
+            {
+              "name": "Lea",
+              "riotId": "",
+              "discordId": ""
+            }
+          ]
+        },
+        {
+          "id": "oecher",
+          "name": "Öcher Aces",
+          "kuerzel": "ÖCH",
+          "farbe": "#0f9d8a",
+          "spieler": [
+            {
+              "name": "Ben",
+              "riotId": "",
+              "discordId": ""
+            },
+            {
+              "name": "Can",
+              "riotId": "",
+              "discordId": ""
+            }
+          ]
+        },
+        {
+          "id": "elisen",
+          "name": "Elisen Eco",
+          "kuerzel": "ELI",
+          "farbe": "#d9480f",
+          "spieler": [
+            {
+              "name": "Murat",
+              "riotId": "",
+              "discordId": ""
+            },
+            {
+              "name": "Sara",
+              "riotId": "",
+              "discordId": ""
+            }
+          ]
+        }
+      ],
+      "spiele": [
+        {
+          "id": "val-1",
+          "spieltag": 1,
+          "datum": "2026-12-12T20:00",
+          "heim": "kaiser",
+          "gast": "oecher",
+          "bo": 1,
+          "ergebnis": {
+            "heim": 1,
+            "gast": 0
+          },
+          "detail": "Ascent 13:9",
+          "mvp": "Lea",
+          "stats": [
+            {
+              "spieler": "Lea",
+              "k": 24,
+              "d": 14,
+              "a": 5,
+              "champ": "Jett",
+              "acs": 312,
+              "hs": 28,
+              "fb": 4
+            },
+            {
+              "spieler": "Efe",
+              "k": 15,
+              "d": 16,
+              "a": 8,
+              "champ": "Sova",
+              "acs": 214,
+              "hs": 19,
+              "fb": 2
+            },
+            {
+              "spieler": "Ben",
+              "k": 17,
+              "d": 18,
+              "a": 3,
+              "champ": "Reyna",
+              "acs": 231,
+              "hs": 24,
+              "fb": 3
+            },
+            {
+              "spieler": "Can",
+              "k": 12,
+              "d": 17,
+              "a": 9,
+              "champ": "Omen",
+              "acs": 168,
+              "hs": 17,
+              "fb": 1
+            }
+          ]
+        },
+        {
+          "id": "val-2",
+          "spieltag": 2,
+          "datum": "2026-12-19T20:00",
+          "heim": "oecher",
+          "gast": "elisen",
+          "bo": 1,
+          "ergebnis": null
+        },
+        {
+          "id": "val-3",
+          "spieltag": 3,
+          "datum": "2027-01-09T20:00",
+          "heim": "elisen",
+          "gast": "kaiser",
+          "bo": 1,
+          "ergebnis": null
+        }
+      ]
+    }
+  ],
+  "neatqueue": {
+    "server": "1582170690537267423",
+    "queue": "",
+    "zuordnung": {},
+    "verarbeitet": []
+  }
+}

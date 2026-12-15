@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liga-Verwaltung</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#121316);--card:light-dark(#fff,#1b1d22);--ink:light-dark(#141414,#eeeef0);--mute:light-dark(#5d5f66,#a3a6ad);--line:light-dark(#d9d5ce,#33363d);--red:#0a1428}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{background:#0a1428;color:#fff;padding:20px 16px;border-bottom:3px solid #c8aa6e}
+header h1{font:700 32px/1.05 Oxanium,sans-serif;margin:0}
+header a{color:#fff}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px;display:grid;gap:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+h2{font:700 22px Oxanium,sans-serif;margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 4px}
+input,select,textarea{font:16px Inter,sans-serif;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{font:13px/1.4 ui-monospace,monospace;min-height:260px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:0;background:#c8aa6e;color:#0a1428;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid #e0a800;outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.stats input[disabled]{grid-column:1/-1;font-weight:600;border:0;padding:0;background:none}
+.msg{font-size:14px;padding:10px;border-radius:8px;background:light-dark(#fff4d6,#3a3214);display:none}
+.msg.on{display:block}
+small{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><h1>Liga-Verwaltung</h1><a href="index.html">Zur Liga-Seite</a></header>
+<main>
+<div class="msg" id="msg" role="status"></div>
+
+<section>
+  <h2>Speichern auf GitHub</h2>
+  <p><small>Einmal einrichten: einen GitHub-Token (Fine-grained, nur dieses Repo, Recht „Contents: Read and write“) eintragen. Er bleibt nur in diesem Browser gespeichert. Ohne Token kannst du die Datei herunterladen und im Repo hochladen.</small></p>
+  <div class="row">
+    <div><label for="repo">Repo (Besitzer/Name)</label><input id="repo" placeholder="M-Efe20/aachen-gaming-liga"></div>
+    <div><label for="token">GitHub-Token</label><input id="token" type="password" autocomplete="off"></div>
+  </div>
+  <div class="btns"><button id="load">Neu laden</button><button id="save">Auf GitHub speichern</button><button class="alt" id="dl">liga.json herunterladen</button></div>
+</section>
+
+<section>
+  <h2>Ergebnis eintragen</h2>
+  <div class="row">
+    <div><label for="liga">Spiel</label><select id="liga"></select></div>
+    <div style="grid-column:span 2"><label for="match">Partie</label><select id="match"></select></div>
+  </div>
+  <div class="row">
+    <div><label for="eh">Heim (Siege/Maps)</label><input id="eh" type="number" min="0" inputmode="numeric"></div>
+    <div><label for="eg">Gast (Siege/Maps)</label><input id="eg" type="number" min="0" inputmode="numeric"></div>
+    <div><label for="det">Detail (z. B. „Ascent 13:9“)</label><input id="det"></div>
+    <div><label for="mvp">MVP</label><select id="mvp"></select></div>
+  </div>
+  <label>Spieler-Stats vom Endscreen (optional, leere Felder bleiben leer)</label>
+  <div id="statrows"></div>
+  <div class="btns"><button id="setres">Ergebnis übernehmen</button><button class="alt" id="clearres">Ergebnis löschen</button></div>
+</section>
+
+<section>
+  <h2>Spielplan erstellen</h2>
+  <p><small>Erstellt eine Hin-Runde „jeder gegen jeden“ für das gewählte Spiel. Bestehende offene Spiele werden ersetzt, Ergebnisse bleiben.</small></p>
+  <div class="row">
+    <div><label for="start">Erster Spieltag</label><input id="start" type="datetime-local"></div>
+    <div><label for="abstand">Tage zwischen Spieltagen</label><input id="abstand" type="number" value="7" min="1"></div>
+    <div><label for="bo">Best of</label><select id="bo"><option>1</option><option>2</option><option>3</option><option>5</option></select></div>
+  </div>
+  <div class="btns"><button id="gen">Spielplan erzeugen</button></div>
+</section>
+
+<section>
+  <h2>Alles bearbeiten (Teams, Spieler, Riot-IDs)</h2>
+  <p><small>Riot-ID im Format Name#TAG eintragen, dann holt der automatische Abgleich Rang und Form. „beispieldaten“ auf false setzen, sobald echte Teams drin sind.</small></p>
+  <textarea id="raw" spellcheck="false"></textarea>
+  <div class="btns"><button id="applyraw">JSON übernehmen</button></div>
+</section>
+</main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let liga, sha = null;
+const store = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k,v) => { try { localStorage.setItem(k,v); } catch (e) {} } };
+$('#repo').value = store.get('liga-repo'); $('#token').value = store.get('liga-token');
+$('#repo').onchange = () => store.set('liga-repo', $('#repo').value.trim());
+$('#token').onchange = () => store.set('liga-token', $('#token').value.trim());
+const say = t => { const m = $('#msg'); m.textContent = t; m.classList.add('on'); };
+const L = () => liga.ligen.find(l => l.id === $('#liga').value) || liga.ligen[0];
+const tname = (l, id) => l.teams.find(t => t.id === id)?.name || id;
+const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')), c => c.charCodeAt(0)));
+
+async function load() {
+  const repo = $('#repo').value.trim(), token = $('#token').value.trim();
+  try {
+    if (repo && token) {
+      const r = await fetch(`https://api.github.com/repos/${repo}/contents/data/liga.json`, {headers:{Authorization:'Bearer '+token, Accept:'application/vnd.github+json'}, cache:'no-store'});
+      if (!r.ok) throw new Error('GitHub antwortet ' + r.status);
+      const j = await r.json(); sha = j.sha; liga = JSON.parse(unb64(j.content));
+    } else {
+      liga = await (await fetch('data/liga.json', {cache:'no-store'})).json();
+    }
+    fill(); say('Liga-Daten geladen.');
+  } catch (e) { say('Laden fehlgeschlagen: ' + e.message); }
+}
+
+function fill() {
+  const cur = $('#liga').value;
+  $('#liga').innerHTML = liga.ligen.map(l => `<option value="${esc(l.id)}">${esc(l.spiel)}</option>`).join('');
+  if (cur) $('#liga').value = cur;
+  fillMatches(); $('#raw').value = JSON.stringify(liga, null, 2);
+}
+function fillMatches() {
+  const l = L();
+  $('#match').innerHTML = l.spiele.map(m => `<option value="${esc(m.id)}">Spieltag ${esc(m.spieltag)}: ${esc(tname(l,m.heim))} – ${esc(tname(l,m.gast))}${m.ergebnis?` (${esc(m.ergebnis.heim)}:${esc(m.ergebnis.gast)})`:''}</option>`).join('');
+  const firstOpen = l.spiele.find(m => !m.ergebnis); if (firstOpen) $('#match').value = firstOpen.id;
+  fillMatch();
+}
+function fillMatch() {
+  const l = L(), m = l.spiele.find(x => x.id === $('#match').value); if (!m) return;
+  const players = [m.heim, m.gast].flatMap(id => l.teams.find(t => t.id === id)?.spieler || []);
+  $('#eh').value = m.ergebnis?.heim ?? ''; $('#eg').value = m.ergebnis?.gast ?? ''; $('#det').value = m.detail || '';
+  $('#mvp').innerHTML = '<option value="">–</option>' + players.map(p => `<option>${esc(p.name)}</option>`).join('');
+  $('#mvp').value = m.mvp || '';
+  const F = fields(l);
+  $('#statrows').innerHTML = players.map(p => { const s = (m.stats||[]).find(x => x.spieler === p.name) || {};
+    return `<div class="stats" data-p="${esc(p.name)}"><input value="${esc(p.name)}" disabled aria-label="Spieler">${F.map(f => `<input data-f="${f[0]}" placeholder="${esc(f[1])}" aria-label="${esc(f[1])} ${esc(p.name)}" ${f[2]?'type="number" min="0" step="any" inputmode="decimal"':''} value="${esc(s[f[0]] ?? '')}">`).join('')}</div>`; }).join('');
+}
+// Felder je Spiel: [Schlüssel, Beschriftung, Zahl?]
+function fields(l) {
+  return l.id === 'val'
+    ? [['k','Kills',1],['d','Tode',1],['a','Assists',1],['champ','Agent',0],['acs','ACS',1],['hs','HS %',1],['fb','First Bloods',1]]
+    : [['k','Kills',1],['d','Tode',1],['a','Assists',1],['champ','Champion',0],['dmg','Schaden',1],['cs','CS',1],['vision','Vision',1],['gold','Gold',1]];
+}
+$('#liga').onchange = fillMatches; $('#match').onchange = fillMatch;
+
+$('#setres').onclick = () => {
+  const m = L().spiele.find(x => x.id === $('#match').value); if (!m) return;
+  if ($('#eh').value === '' || $('#eg').value === '') return say('Bitte beide Ergebnisse eintragen.');
+  m.ergebnis = { heim: +$('#eh').value, gast: +$('#eg').value }; delete m.zwischenstand; m.quelle = m.quelle === 'neatqueue' ? 'neatqueue' : undefined;
+  m.detail = $('#det').value.trim() || undefined; m.mvp = $('#mvp').value || undefined;
+  m.stats = [...document.querySelectorAll('#statrows .stats')].map(r => {
+    const o = { spieler: r.dataset.p };
+    r.querySelectorAll('[data-f]').forEach(i => { const v = i.value.trim(); if (v !== '') o[i.dataset.f] = i.type === 'number' ? +v : v; });
+    return Object.keys(o).length > 1 ? o : null; }).filter(Boolean);
+  fill(); say('Ergebnis übernommen. Jetzt noch speichern.');
+};
+$('#clearres').onclick = () => { const m = L().spiele.find(x => x.id === $('#match').value); if (m) { m.ergebnis = null; delete m.zwischenstand; delete m.neatqueue; delete m.quelle; delete m.stats; delete m.mvp; delete m.detail; fill(); say('Ergebnis gelöscht. Jetzt noch speichern.'); } };
+
+$('#gen').onclick = () => {
+  const l = L(), ids = l.teams.map(t => t.id); if (ids.length < 2) return say('Mindestens zwei Teams nötig.');
+  if (ids.length % 2) ids.push(null);
+  const start = new Date($('#start').value || Date.now()), gap = +$('#abstand').value || 7, bo = +$('#bo').value;
+  const kept = l.spiele.filter(m => m.ergebnis), key = m => [m.heim, m.gast].sort().join('|'), done = new Set(kept.map(key));
+  const out = [...kept], n = ids.length, arr = [...ids];
+  for (let r = 0; r < n - 1; r++) {
+    const d = new Date(start); d.setDate(d.getDate() + r * gap);
+    const pad = x => String(x).padStart(2,'0'), ds = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    for (let i = 0; i < n / 2; i++) {
+      const h = arr[i], g = arr[n - 1 - i]; if (!h || !g) continue;
+      const m = { id: `${l.id}-${Date.now().toString(36)}-${r}-${i}`, spieltag: r + 1, datum: ds, heim: r % 2 ? g : h, gast: r % 2 ? h : g, bo, ergebnis: null };
+      if (!done.has(key(m))) out.push(m);
+    }
+    arr.splice(1, 0, arr.pop());
+  }
+  l.spiele = out; fill(); say(`Spielplan mit ${out.length - kept.length} offenen Spielen erzeugt. Jetzt noch speichern.`);
+};
+
+$('#applyraw').onclick = () => { try { liga = JSON.parse($('#raw').value); fill(); say('JSON übernommen. Jetzt noch speichern.'); } catch (e) { say('Ungültiges JSON: ' + e.message); } };
+
+$('#dl').onclick = () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(liga, null, 2) + '\n'], {type:'application/json'}));
+  a.download = 'liga.json'; a.click();
+};
+$('#save').onclick = async () => {
+  const repo = $('#repo').value.trim(), token = $('#token').value.trim();
+  if (!repo || !token) return say('Repo und Token fehlen. Alternativ herunterladen und im Repo unter data/liga.json hochladen.');
+  try {
+    if (!sha) { const r = await fetch(`https://api.github.com/repos/${repo}/contents/data/liga.json`, {headers:{Authorization:'Bearer '+token}, cache:'no-store'}); if (r.ok) sha = (await r.json()).sha; }
+    const r = await fetch(`https://api.github.com/repos/${repo}/contents/data/liga.json`, { method:'PUT', headers:{Authorization:'Bearer '+token, Accept:'application/vnd.github+json'},
+      body: JSON.stringify({ message: 'Liga-Daten aktualisiert', content: b64(JSON.stringify(liga, null, 2) + '\n'), sha }) });
+    if (r.status === 409) { sha = null; throw new Error('Jemand hat inzwischen gespeichert. Bitte neu laden und nochmal eintragen.'); }
+    if (!r.ok) throw new Error('GitHub antwortet ' + r.status);
+    sha = (await r.json()).content.sha; say('Gespeichert. Die Seite zeigt es in etwa einer Minute.');
+  } catch (e) { say('Speichern fehlgeschlagen: ' + e.message); }
+};
+$('#load').onclick = load;
+load();
+}
+</script>
+</body>
+</html>
